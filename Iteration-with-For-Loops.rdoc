@@ -6,3 +6,18 @@
    > output <- vector("double", length(x)) #output to collect results
    > for (i in seq_along(x)) { #Sequence
      *Execute this R code for each iteration, i in seq_along(x)*} #Body
+
+
+# Example : Create a Vector
+# Create a vector to store results
+   > col_avg_for <- vector("double", length(sample_df))
+# The seq_along function creates an index of column positions
+   > seq_along(sample_df)
+# Executing For Loop
+   > for ( i in seq_along(sample_df) {
+   > col_avg_for[i] <- mean(sample_df[[i]]) }
+
+# Modify a Data Frame
+# Modify the columns of sample_df by subtracting the column average from every element.
+    > for ( i in seq_along(sample_df)) {
+    > sample_df[[i]] <- sample_df[[i]] - mean(sample_df[[i]]) }
