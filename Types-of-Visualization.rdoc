@@ -11,6 +11,13 @@ Line plot/ Bar plot/ Histogram/ Box plot
    > geom_line() +
    > expand_limits(y=0)
 
+2) Bar plot
+
+ ggplot(by_continent, aes(x = continent, y = meanLifeExp)) + 
+    geom_col()
+
+ 
+
 
 
 
