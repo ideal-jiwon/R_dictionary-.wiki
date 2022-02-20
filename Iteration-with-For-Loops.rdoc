@@ -1,0 +1,8 @@
+    > sample_vector <- c("first element", "second element", "third element")
+    > for ( i in sample_vector) { print(i) }
+
+
+# For Loop Execution
+   > output <- vector("double", length(x)) #output to collect results
+   > for (i in seq_along(x)) { #Sequence
+     *Execute this R code for each iteration, i in seq_along(x)*} #Body
