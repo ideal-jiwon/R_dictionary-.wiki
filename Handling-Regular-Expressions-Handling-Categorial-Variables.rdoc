@@ -1,0 +1,53 @@
+- Regular Expressions
+
+: Identify all the email and phone numbers from the following image 
+(attached image) 
+
+# Use str_view if a specific string is present
+ >  x <- c("apple", "banana", "pear")
+ >  str_view(x, "an")
+
+# Match strings which has characters before and after
+ > str_view(x, ".a.")
+
+# Detect if string "e" is in any of the vectors
+ >  str_detect(x, "e")
+
+# How many common words start with t? To use before use ^
+ >  sum(str_detect(words, "^t"))
+
+# You can specify the list of characteristics in the square bracket along with $ symbol
+ >  mean(str_detect(words, "[aeiou]$"))
+
+Examples - Titanic
+
+#Split the variable Name into First Name and Second Name
+ >  titanic_train %>% select(Name) %>% slice(1:3) %>%
+ >  separate(Name, c("last_name", "first_name"), sep = ",")
+
+#Create a new dataframe with new variable title with M followed by square bracket
+#With all lower case letters finally include a regular expression \\along with.
+ > titanic_new <- titanic_train %>%
+ > mutate(title = str_extract(Name, "M[a-z]+\\."))
+
+
+
+- Categorial Variables
+: Use the package forcats
+: combine factors from multiple datasets
+: change the order of the factors
+: change the factor name by using fct_recode
+: collapse or lump the factors - grouping and ungrouping
+: add or drop levels ( add levels manually)
+
+- Examples
+
+# Recode USA as United states, and select the Team which starts with Un
+ > worldcup_1 <- worldcup %>%
+ > mutate(Team = fct_recode(Team, "United States" = "USA")) %>%
+ > filter(str_detect(Team, "^Un")) %>%
+ > slice (1:3) %>%
+ > select (Team, Position, Time)
+ worldcup_!
+
+
