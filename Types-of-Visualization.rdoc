@@ -1,0 +1,19 @@
+Types of plots
+
+Line plot/ Bar plot/ Histogram/ Box plot
+
+##Scatter vs Line plot
+
+
+1) Line plot
+
+ >ggplot(year_continent, aes(x = year, y = meanLifeExp, color = continent)) + 
+   > geom_line() +
+   > expand_limits(y=0)
+
+
+
+
+
+
+
