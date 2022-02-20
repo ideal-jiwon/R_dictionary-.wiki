@@ -1,0 +1,63 @@
+((*"Handling Date Variables"*))
+
+*  Date Variables 
+
+> Use package lubridate
+> Three types : Date/ Time/ Date-Time
+
+    > ymd("2020-09-13")
+    > mdy_hm("01/31/2017 08:01")
+
+> Convert the existing Character variable to date variable
+[output]
+daily_show <- daily_show %>%
+mutate(Show = mdy(Show))
+head(x = daily_show, n=3)
+
+> Pulling certain elements of date
+   > wday -day of the week
+   > mday - day of the month
+   > yday - day of the year
+   > month
+   > quarter
+   > year
+> Other date manipulations
+   > Diff : refer to attached cheatsheet
+> eg. 
+
+# Range of the dataset
+range(daily_show$Show)
+# Show the time difference between the range
+diff( x = range(daily_show$Show))
+# New Variable with the day of the week
+daily_show <- daily_show %>%
+mutate(show_day = wday(Show))
+daily_show
+
+((*"Simple String Handling Operations"*))
+
+>  String Variables : any string (alphanumeric, symbols)
+>  Use package stringr
+>  Splitting, Joining, and subsetting / Converting formats (numbers to strings) / Hunting for matches / Pattern Matching using Regular Expressions
+
+eg. 
+
+#Using separator 
+
+str_c("x", "y", sep = ",")
+
+#Subsetting by specifying the starting and ending position
+
+x <- c("Apple", "Banana", "Pear")
+str_sub(x,1,3)
+
+
+# Converting to upper case
+
+str_to_upper(c("i", "I"))
+
+
+
+
+
+
