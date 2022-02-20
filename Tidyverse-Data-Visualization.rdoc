@@ -1,0 +1,138 @@
+
+Visualizing with ggplot2
+
+1. Variable Assignment
+
+  > gapminder_2007 <- gapminder %>%
+    > filter(year ==2007)
+
+
+  > gapminder_2007
+
+
+2. Visualizing with ggplot2
+
+   >library(ggplot2)
+   >ggplot(gap minder_2007, aes(x = gdpPerCap, y = lifeExp)) + 
+      > geom_point()
+
+3. Log scales
+  eg. x-axis : 1000 ~ 10000 (look more linear)
+   
+   >library(ggplot2)
+   >ggplot(gap minder_2007, aes(x = gdpPerCap, y = lifeExp)) + 
+      > geom_point() +
+      > scale_x_log10() #x-axis (as same as y-axis)
+
+   
+
+4. Additional aesthetics
+
+   gapminder_2007
+   
+   >library(ggplot2)
+     >ggplot(gap minder_2007, aes(x = gdpPerCap, y = lifeExp, color = continent)) + 
+      > geom_point() +
+      > scale_x_log10() 
+
+## ggplot2 automatically adds the legend with color theme
+
+  - 4 aesthetics (x,y,color,size)
+
+
+5. Faceting
+
+   > ggplot(gapminder_2007, aes(x=gdpPercap, y = lifeExp)) +
+      > geom_point() +
+      > scale_x_log10() + 
+      > facet_wrap( ~ continent)
+
+
+6. The summarize verb
+
+   mean 
+   sum
+   median
+   min
+   max
+
+   >summarize(meanLifeExp = mean(lifeExp))
+
+7. filtering
+
+ >gapminder %>%
+  >filter(year == 1957) %>%
+  >summarize(medianLifeExp = median(lifeExp))
+
+
+8. group_by verb
+
+ >gap minder %>%
+   >group_by(year) %>%
+   >summarize(meanLifeExp = mean(lifeExp),
+             >totalPop = sum(pop))
+
+
+    ##summarizing by continent
+  > gap minder %>%
+  > filter(year == 2007) %>%
+  > group_by(continent) %>%
+  > summarize(meanLifeExp = mean(lifeExp),
+             > totalPop = sum(pop))
+
+    ##summarizing by continent and year
+
+   >gap minder %>%
+    >group_by(year, continent) %>%
+    >summarize(totalPop = sum(pop),
+               >meanLifeExp = mean(lifeExp))
+
+
+    
+9. Visualizing summarized data
+
+   1. year
+   2. statistics
+   3. geom_point
+
+
+   >ggplot(by_year, aes(x = year, y = totalPop)) +
+     >geom_point()
+
+
+  #starting y-axis at zero
+
+    ggplot(by_year, aes(x = year, y = totalPop)) +
+       geom_point() + 
+       expand_limits(y=0)
+
+
+# Summarize medianGdpPercap within each continent within each year: by_year_continent
+  > by_year_continent <- gapminder %>%
+  > group_by(continent, year) %>%
+  > summarize(medianGdpPercap = median(gdpPercap))
+
+# Plot the change in medianGdpPercap in each continent over time
+  > ggplot(by_year_continent, aes(x = year, y = medianGdpPercap, color = continent)) +
+  > geom_point() +
+  > expand_limits(y = 0)
+
+# Summarize the median GDP and median life expectancy per continent in 2007
+  > by_continent_2007 <- gapminder %>%
+    > filter(year == 2007) %>%
+    > group_by(continent) %>%
+    > summarize(medianLifeExp = median(lifeExp),
+            > medianGdpPercap = median(gdpPercap))
+
+
+# Use a scatter plot to compare the median GDP and median life expectancy
+  > ggplot(by_continent_2007, aes(x = medianGdpPercap, y = medianLifeExp, color = continent)) + 
+  > geom_point()
+
+
+
+   
+
+    
+
+
