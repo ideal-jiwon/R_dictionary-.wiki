@@ -1,0 +1,70 @@
+Tidyverse
+
+Gapminder => life expectancy, year, continent ~~ 
+
+1. Loading packages
+
+ > library(gapminder) #data to analyze  
+ > library(dplyr) # filtering, sorting, summarizing
+
+** glimpse(Gapminder -> 1,694 more rows + 10)
+** each represents the unit for each country 
+
+2. The filter verb
+ : common first step in analysis
+ : use "pipe"
+ 
+   #Filter for one year 
+      > gapminder %>%
+      >  filter(year == 2007) #logical equal "=="
+
+   #Filter for one country
+       > gapminder %>%
+       >  filter(country == "United States")
+
+   #Filter for two variables
+       > gap minder %>%
+       > filter(year ==2007, country == "United States")
+
+3. The arrange verb
+
+    #arrange() sorts a table based on a variable
+    
+    #Sort with arrange
+    
+    >gapminder %>%
+     > arrange(gdpPercap)
+
+    #Sort in descending order
+
+    >gapminder %>%
+      > arrange(desc(gdpPercap))
+
+    #Filter then arrange
+    >gapminder %>%
+      >filter(year ==2007) %>%
+      >arrange(desc(gdpPercap))
+
+4. The mutate verb (changing the data to new data frame)
+
+    #Use mutate to change a variable
+
+     >gapminder %>%
+       > mutate(pop = pop / 1000000)
+
+    #Use mutate to add a new variable
+
+     > gapminder %>%
+       > mutate(gap = gdpPercap*pop)
+
+    #Combine verbs
+    
+      >gapminder %>%
+        >mutate(gap = gdpPercap*pop) %>%
+        >filter(year == 2007) %>%
+        >arrange(desc(gap))
+
+    
+
+
+
