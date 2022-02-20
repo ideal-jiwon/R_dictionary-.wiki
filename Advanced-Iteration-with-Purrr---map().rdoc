@@ -1,0 +1,17 @@
+- The map() function within the purrr package can be used to execute FOR loops in an elegant way. 
+- returns a list of results
+- map_dbl(), map_chr(), map_int(), map_lgl()
+e.g map(.x,.f) : x  = vector, list, or data frame // f = named function(mean) or user defined
+
+- Example
+
+   > sample_sizes <- c(2,4,5) #a vector with sample size
+   > rnorm (4, mean =3, sd =4) # 4 observations from normal with mean ~
+   > map(sample_sizes, rnorn, mean = 4, sd = 6) # sample from normal distribution for n values
+
+- Iteration with While Loops
+
+   > count <- 1
+   > while ( condition_is_true) {
+   > *Execute R code*
+   > count <- count + 1 #Update count }
