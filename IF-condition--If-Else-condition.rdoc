@@ -5,7 +5,7 @@ If Condition
 IF statement are used for decision-making
 
 > if (_____) {
-  }
+>  }
 
 
 ifelse function has 3 arguments:
