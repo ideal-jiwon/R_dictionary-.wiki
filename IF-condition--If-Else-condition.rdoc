@@ -1,0 +1,16 @@
+If Else == Bread and Butter
+
+If Condition
+
+IF statement are used for decision-making
+
+> if (_____) {
+  }
+
+
+ifelse function has 3 arguments:
+
+1) test
+2) yes
+3) no
+
