@@ -24,6 +24,25 @@ Line plot/ Bar plot/ Histogram/ Box plot
 # Create a bar plot showing medianGdp by continent
  > ggplot(by_continent, aes(x = continent, y = medianGdpPercap)) + 
    > geom_col()
+
+
+3) Histograms
+
+ > ggplot(gap minder_2007, aes(x= lifeExp)) + 
+   > geom_histogram(binwidth = 5)#adjusting bin width
+
+
+
+eg. gapminder_1952 <- gapminder %>%
+  filter(year == 1952) %>%
+  mutate(pop_by_mil = pop / 1000000)
+
+# Create a histogram of population (pop_by_mil)
+ ggplot(gapminder_1952, aes(x= pop_by_mil)) + 
+   geom_histogram(bins = 50)#adjusting bin width
+
+
+
  
 
 
