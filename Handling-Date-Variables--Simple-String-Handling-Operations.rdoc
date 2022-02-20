@@ -36,9 +36,9 @@ range(daily_show$Show)
 
 ((*"Simple String Handling Operations"*))
 
->  String Variables : any string (alphanumeric, symbols)
->  Use package stringr
->  Splitting, Joining, and subsetting / Converting formats (numbers to strings) / Hunting for matches / Pattern Matching using Regular Expressions
+- String Variables : any string (alphanumeric, symbols)
+- Use package stringr
+- Splitting, Joining, and subsetting / Converting formats (numbers to strings) / Hunting for matches / Pattern Matching using Regular Expressions
 
 eg. 
 
