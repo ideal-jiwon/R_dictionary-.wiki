@@ -28,11 +28,11 @@ head(x = daily_show, n=3)
 # Range of the dataset
 range(daily_show$Show)
 # Show the time difference between the range
-diff( x = range(daily_show$Show))
+ > diff( x = range(daily_show$Show))
 # New Variable with the day of the week
-daily_show <- daily_show %>%
-mutate(show_day = wday(Show))
-daily_show
+ > daily_show <- daily_show %>%
+ > mutate(show_day = wday(Show))
+ > daily_show
 
 ((*"Simple String Handling Operations"*))
 
