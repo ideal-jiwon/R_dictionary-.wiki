@@ -13,9 +13,17 @@ Line plot/ Bar plot/ Histogram/ Box plot
 
 2) Bar plot
 
- ggplot(by_continent, aes(x = continent, y = meanLifeExp)) + 
-    geom_col()
+ > ggplot(by_continent, aes(x = continent, y = meanLifeExp)) + 
+   > geom_col()
 
+# Summarize the median gdpPercap by continent in 1952
+ > by_continent <- gapminder %>%
+    > filter(year ==1952) %>%
+    > group_by(continent) %>%
+    > summarize(medianGdpPercap = median(gdpPercap))
+# Create a bar plot showing medianGdp by continent
+ > ggplot(by_continent, aes(x = continent, y = medianGdpPercap)) + 
+   > geom_col()
  
 
 
