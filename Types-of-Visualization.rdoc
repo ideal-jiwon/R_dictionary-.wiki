@@ -34,14 +34,37 @@ Line plot/ Bar plot/ Histogram/ Box plot
 
 
 eg. gapminder_1952 <- gapminder %>%
-  filter(year == 1952) %>%
-  mutate(pop_by_mil = pop / 1000000)
+  > filter(year == 1952) %>%
+    >mutate(pop_by_mil = pop / 1000000)
 
 # Create a histogram of population (pop_by_mil)
- ggplot(gapminder_1952, aes(x= pop_by_mil)) + 
-   geom_histogram(bins = 50)#adjusting bin width
+ >  ggplot(gapminder_1952, aes(x= pop_by_mil)) + 
+  >  geom_histogram(bins = 50)#adjusting bin width
+
+4) Box plots
+ > ggplot(gap minder_2007, aes(x= continent, y= lifeExp)) +
+  > geom_boxplot()
 
 
+
+e.g
+
+# Create a boxplot comparing gdpPercap among continents
+
+ > ggplot(gapminder_1952, aes(y= gdpPercap, x= continent)) +
+   > scale_y_log10()+ 
+   > geom_boxplot()
+
+
+# Add a title to this graph: "Comparing GDP per capita across continents"
+> ggplot(gapminder_1952, aes(x = continent, y = gdpPercap)) +
+  > geom_boxplot() +
+  > scale_y_log10() +
+  > ggtitle("Comparing GDP per capita across continents")
+
+
+
+ 
 
  
 
