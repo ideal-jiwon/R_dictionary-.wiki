@@ -1,0 +1,34 @@
+"[Import -> Tidy -> ((Transform]:"Wrangle" -> Visualize -> Model -> Transform-> Visualize)) -> Communicate 
+
+
+**Rectangular Data**
+
+library(readr)
+
+ > recipe_name(ingredients)
+ > function_name(arguments)
+
+**The read_csv()function**
+
+  > ?read_csv
+
+-> Let you know the usage
+
+
+**The file argument**
+
+  > bakers <- read_csv("bakers.csv")
+
+  > bakers
+
+
+
+
+
+
+
+
+
+
+
+
