@@ -1,0 +1,76 @@
+A model is a simplified representation of reality. 
+
+- Models allow us to simplify observed data about the world into just a few parameters.
+- Models can be used to measure the relationship between variables, or to make predictions.
+
+The limitations of models
+
+"All models are wrong but some are useful." - George Box
+
+- Poorly constructed models can misrepresent real relationships.
+- Correlation does not imply causation.
+  : X and y are reflected by each other. 
+    ex) x : controlling variable, y : response(explanatory) variable 
+        **Does not mean "x is having corresponding changes in y"  
+
+The Data 
+
+1) Creating a linear model in R
+
+ > lm 
+ : function creates a linear model
+
+ > ?lm
+ : Run ?lm to bring up the help page => lm(formula, data, ...)
+
+ > lm(y~x, sim1) 
+ : dataset is sim1. see how the y variable depends on the x variable
+
+ > model1 <- lm(y~x, sim1)
+ : lm(response ~ explanatory, data = ______) 
+ : response and explanatory are the column names of two variables 
+ : data parameter expects the dataframe containing those columns.
+
+ > model1 %>%
+    > tidy()
+ : examine the parameters of a fitted model using the tidy function 
+
+ > model1 %>%
+   > glance()
+  
+ : R^2 is a measure of how much variance is explained by the model.
+  > R^2 = 1 
+  : The model explains all the variance. 
+
+  > R^2 = 0   
+  : The model explains none of the variance.
+
+
+2) Fitting models
+
+ : A random model 
+ ->
+ : Residuals
+ -> For any proposed model we can calculate the predicted values. 
+    The differences between the actual y values and the predicted y values are called residuals.
+
+ : Optimal model = Least Squares 
+ -> Where the Total sum is as small as possible, this method is called least squares.
+
+
+3) Model assumptions 
+<img width="713" alt="Screen Shot 2022-02-25 at 7 23 10 PM" src="https://user-images.githubusercontent.com/98487537/155820282-4c08e82d-77f4-4d19-b705-a8b6182ebb05.png">
+
+ 1. Linearity 
+    : We assume that there is a linear relationship between the response and explanatory variables. 
+ 2. Nearly normal residuals
+    : The residuals are normally distributed around the model line.
+ 3. Constant variation of residuals
+    : The variation in residual size is similar in all parts of the model.
+ 4. Independent observations
+    : Each observation was generated independently from the others.
+
+ 
+
+
+
