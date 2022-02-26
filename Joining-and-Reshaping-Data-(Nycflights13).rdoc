@@ -1,16 +1,65 @@
 Joining Data
+ **concept
+
+<img width="544" alt="Screen Shot 2022-02-25 at 8 30 24 PM" src="https://user-images.githubusercontent.com/98487537/155823561-4429f746-32e4-447c-a816-00c00386730c.png">
+
+ **Outer Joins
+<img width="540" alt="Screen Shot 2022-02-25 at 8 31 15 PM" src="https://user-images.githubusercontent.com/98487537/155823596-68b7709a-56bb-4607-9471-b44eb7c42848.png">
+1. A left join keeps all observation in x
+  > left_join(A, B, by = "key")
+  
+  #Bring in purchase data to product table
+  > left_join(products, purchases, by = "product_id")
+
+  Explanation : A - Products and B- Purchases. key = product_id
+  
+2. A right join keeps all observation in y
+  > right_join(A, B, by = "key")
+  
+  #Bring in purchase data to product table
+  > right_join(products, purchases, by = "product_id")
+
+  Explanation : A - Products and B- Purchases. key = product_id
+ 
+3. A full join keeps all observation in x and y
+
 
 * Mutating Joins : "Add new variables to one data frame from matching observations in another"
 
 <img width="514" alt="Screen Shot 2022-02-25 at 8 00 24 PM" src="https://user-images.githubusercontent.com/98487537/155822168-5fd7568f-08c3-4742-9de5-552061ab985b.png">
 <img width="449" alt="Screen Shot 2022-02-25 at 8 01 03 PM" src="https://user-images.githubusercontent.com/98487537/155822200-79803eb9-3cfc-418d-92df-9bb22d69fd98.png">
 
+
 * Filtering Joins : "Filter observations from one data frame based on whether or not they match relation in other table"
 
 <img width="484" alt="Screen Shot 2022-02-25 at 8 01 41 PM" src="https://user-images.githubusercontent.com/98487537/155822224-9c778546-f800-4fd8-8e30-8a17202ac178.png">
 
+- semi_join(x,y) keeps all observations in x that have a match in y. 
+<img width="201" alt="Screen Shot 2022-02-25 at 8 37 41 PM" src="https://user-images.githubusercontent.com/98487537/155823791-0b983e3b-8be5-44c0-806c-1b452d1c1d5a.png">
+ 
+ > semi_join(A,B,by="key")
 
-* Stacking
+ #All rows in products that also appear in purchases(by product_id)
+  > semi_join(products, purchases, by = "product_id")
+
+ #All rows in purchases that also appear in products(by product_id)
+  > semi_join(purchases, products, by = "product_id")
+
+
+- anti_join(x,y) drops all observations in x that have a match in y.
+<img width="206" alt="Screen Shot 2022-02-25 at 8 39 44 PM" src="https://user-images.githubusercontent.com/98487537/155823876-a3e734cc-6864-4694-ae58-5bf8e7a805b7.png">
+
+ >anti_join(A,B, by= "key")
+ #All rows in products that did not appear in purchases(by product_id)
+ >anti_join(products, purchases, by="product_id")
+* Stacking = "Appending rows or columns"
+
+ >bind_rows(store_a, store_b, .id = "store") %>%
+ #pass this to mutate() and recode
+ >mutate(store = 
+ >recode_factor(store, 'l' = "A", '2' = "B")) 
+
+
 
 Reshaping Data
 
