@@ -59,14 +59,25 @@ The Data
 
 
 3) Model assumptions 
+
 <img width="713" alt="Screen Shot 2022-02-25 at 7 23 10 PM" src="https://user-images.githubusercontent.com/98487537/155820282-4c08e82d-77f4-4d19-b705-a8b6182ebb05.png">
 
  1. Linearity 
     : We assume that there is a linear relationship between the response and explanatory variables. 
+
+<img width="713" alt="Screen Shot 2022-02-25 at 7 23 10 PM" src="https://user-images.githubusercontent.com/98487537/155820282-4c08e82d-77f4-4d19-b705-a8b6182ebb05.png">
+
  2. Nearly normal residuals
     : The residuals are normally distributed around the model line.
+
+<img width="763" alt="Screen Shot 2022-02-25 at 7 28 15 PM" src="https://user-images.githubusercontent.com/98487537/155820549-ea3e35b0-00e0-4870-9bb0-b5648837a78d.png">
+
  3. Constant variation of residuals
     : The variation in residual size is similar in all parts of the model.
+
+<img width="912" alt="Screen Shot 2022-02-25 at 7 31 49 PM" src="https://user-images.githubusercontent.com/98487537/155820724-b2861923-804f-4140-aedc-c08086dfaeaa.png">
+
+
  4. Independent observations
     : Each observation was generated independently from the others.
 
