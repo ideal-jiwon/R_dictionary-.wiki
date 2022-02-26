@@ -1,0 +1,54 @@
+Joining Data
+
+* Mutating Joins : "Add new variables to one data frame from matching observations in another"
+
+<img width="514" alt="Screen Shot 2022-02-25 at 8 00 24 PM" src="https://user-images.githubusercontent.com/98487537/155822168-5fd7568f-08c3-4742-9de5-552061ab985b.png">
+<img width="449" alt="Screen Shot 2022-02-25 at 8 01 03 PM" src="https://user-images.githubusercontent.com/98487537/155822200-79803eb9-3cfc-418d-92df-9bb22d69fd98.png">
+
+* Filtering Joins : "Filter observations from one data frame based on whether or not they match relation in other table"
+
+<img width="484" alt="Screen Shot 2022-02-25 at 8 01 41 PM" src="https://user-images.githubusercontent.com/98487537/155822224-9c778546-f800-4fd8-8e30-8a17202ac178.png">
+
+
+* Stacking
+
+Reshaping Data
+
+* Pivot data
+* Tidy data
+
+
+Nycflights13 Dataset
+
+- Five dataframes
+ 1) airlines
+ 2) airpots
+ 3) planes
+ 4) weather
+ 5) flights
+
+- Keys
+
+ : The variables used to connect each pair of tables are called keys.
+ : A key is a variable that uniquely identifies an observation.
+ : There are two types of keys 
+   1. Primary key : uniquely identifies an observation in its own table. 
+      ex) planes$tailnum
+
+   2. Foreign key : uniquely identifies an observation in another table.
+      ex) flights$tailnum
+
+
+   - Relational Data
+ 
+   <img width="348" alt="Screen Shot 2022-02-25 at 7 57 12 PM" src="https://user-images.githubusercontent.com/98487537/155822004-    e72442bf-fcb2-43b1-855a-735f30067b54.png">
+
+   ** Data Redundancy
+   ** Data Consistency
+   ** Sharing of Data
+   ** Improved data integrity
+   
+
+
+
+
