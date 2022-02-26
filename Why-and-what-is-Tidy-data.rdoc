@@ -1,0 +1,59 @@
+1. Concept of Pivot
+
+
+Long(many rows/repetitive : multiple matrics) and Wide
+<img width="572" alt="Screen Shot 2022-02-25 at 8 57 10 PM" src="https://user-images.githubusercontent.com/98487537/155824526-690fcbb6-2ab8-4bb7-9d59-93195895096f.png">
+
+2. Tidy Data
+
+ - Each variable in the data set is placed in its own column
+ - Each observation is placed in its own row
+
+
+3. Spread()
+
+  #Spread unique values of "type" variable into multiple columns
+  > spread(data = table2, key = type, value = count)
+
+4. Pivot_wider()
+  
+  #Use pivot_wider to spread unique values of "type" variable into multiple columns
+  > pivot_wider(data = table2, names_from = type, values_from = count) 
+
+5. Gather()
+
+  #Equivalent way of selecting columns, by column position
+  #Arrange resulting data frame by country
+
+   >gather(table4a, key = year, value = count, c(2,3)) %>%
+   >arrange(country)
+
+
+  -> ... - the columns to be converted to key-value pairs - same syntax as select() in dpylr
+  -> na.rm - default is FALSE. If TRUE, removes rows from output where the value column in NA. 
+
+6. pivot_longer()
+
+ > pivot_longer(table1, cols = c(cases, population), 
+                names_to = 'value_type',
+                values_to = 'total_count')
+
+7. Separate() 
+ : Data set three combines the values of cases and population into the same cells.
+
+ > separate(data = table3, col = rate,
+            into = c("cases", "population"),
+            sep = "/")
+
+8. unite()
+
+ > unite(data = table1,
+         col = "year_cases_pop", year:population,
+         sep = ":")
+
+
+
+
+  
+
+
