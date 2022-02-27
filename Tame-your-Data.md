@@ -2,12 +2,14 @@ How to convert the data type
 Type Casting
 
 1. Cast Column Types
-
-    > library(readr) ##The readr package
-    > ?read_csv  ##read_csv()
+     ##The readr package
+    > library(readr) 
+     ##read_csv()
+    > ?read_csv 
+     ##Usage
     > read_csv(file, col_names = TRUE,
                  > col_types = NULL,
-                 > locale = default_locale()) ##Usage
+                 > locale = default_locale()) 
 
  
 
