@@ -3,11 +3,11 @@ Type Casting
 
 1. Cast Column Types
 
-    > library(readr) //The readr package
-    > ?read_csv // read_csv()
+    > library(readr) ##The readr package
+    > ?read_csv  ##read_csv()
     > read_csv(file, col_names = TRUE,
                  > col_types = NULL,
-                 > locale = default_locale()) #Usage
+                 > locale = default_locale()) ##Usage
 
  
 
