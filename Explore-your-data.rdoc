@@ -22,6 +22,88 @@ library(readr)
   > bakers
 
 
+**Assign missing value**
+
+  > bakeoff <- read_csv("bakeoff.csv", skip =1, na = c("","NA","UNKNOWN"))
+
+ : The default values for the na argument are c("","NA"). Both are recorded as missing(NA) in R.
+   You can also add additional values like the string "UNKNOWN" to a vector of missing values using the c() function. 
+
+**Filter rows where showstopper is NA**
+
+ > bakeoff %>%
+    >filter(is.na(showstopper))
+
+
+** Look at your data
+
+  > glimpse(bakers_mini) 
+   :transform of the data in a form of rows  
+
+
+  ex) "arrange and glimpse"
+
+    > bakers_mini %>%
+       > arrange(age) %>%
+       > glimpse () # no argument needed
+
+  > Skim()
+   : Skim provides the statistics/library(skimr)
+  
+   ex) "summarize your data"
+
+   > bakeoff %>%
+     > filter(!is.na(us_season)) %>%
+     > group_by(us_season) %>%
+     > skim()
+
+**Count with your data**
+
+1. Full bakers
+ > glimpse(bakers) 
+
+2. distinct() series
+ > bakers %>%
+   > distinct(series)
+
+3. count() rows by one variable = group_by & summarize()
+  > bakers %>%
+    > count(series)
+
+  > bakers %>%
+   > group_by(series) %>%
+   > summarize(n =n())
+
+4. count() rows by two variables
+  > bakers %>%
+   > count(aired_us, series)
+
+
+5. count() also ungroups for you
+   >bakers %>%
+     >count(aired_us, series) %>%
+     >mutate(prop_bakers = n/sum(n))
+     #make new variable!
+
+   >bakers %>%
+     >group_by(aired_us, series) %>%
+     >summarize(n=n()) %>%
+     >ungroup() %>%
+     >mutate(prop_bakers = n/sum(n))
+
+6. count() to roll up a level
+   >bakers %>%
+    >count(aired_us, series)
+
+   >bakers %>%
+    >count(aired_us, series) %>%
+    >count (aired_us)
+
+
+ 
+
+
+
 
 
 
