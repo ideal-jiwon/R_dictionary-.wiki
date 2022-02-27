@@ -44,10 +44,47 @@ Type Casting
 
   
   
+2. Recode values
 
 
+... :eclipse :: replacements ex .x
+
+  # Find-and-replace
+
+  >bakeoff %>%
+     >distinct(result)
 
 
+ -->1. This is how to recode()
+  >young_bakers %>%
+    >mutate(stu_label = recode(student, '0' = "other", 
+                                    .default = "student"))
+
+  ==> find the value on the left and replace it on the right. 
+
+
+  -->2. This is how to recode() with NA
+  >young_bakers %>%
+    >mutate(stu_label = recode(student, '0' = NA_character_, 
+                                    .default = "student"))
+
+  ==> find the value on the left and replace it on the right. 
+
+  -->3. This is how to recode() multiple values
+  >young_bakers %>%
+    >mutate(stu_label = recode(student, '0' = NA_character_, 
+                               '2' = "law/med",     
+                               .default = "student"))
+
+  ==> find the value on the left and replace it on the right. 
+
+  -->4. Convert to NA only
+  >young_bakers %>%
+    >mutate(student = na_if(student, 0))
+
+  ==> find the value on the left and replace it on the right. 
+
+  
 
 
 
