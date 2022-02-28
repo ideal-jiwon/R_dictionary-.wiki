@@ -119,9 +119,10 @@ Type Casting
    6) select() helpers : ends_with() <- reorder them
    > young_bakers2 %>%
      >select(ends_with("winner"), baker)
+   
    7) select() helpers: contains()
-   > young_bakers2 %>%
-    > select(contains("bake"))
+     > young_bakers2 %>%
+       > select(contains("bake"))
 
    8) combine helper functions
    > young_bakers2 %>%
@@ -135,6 +136,44 @@ Type Casting
      > select(baker, starts_with("series"))
 
 
+
+4. Tame variable names 
+
+   1) Select() and change variable names 
+
+  > young_bakers3 %>%
+    > select(baker, tech_1 = tre1) 
+
+  => original name is on the right side and new one is on the left side.
+
+
+   2) set prefix name replacing the original ones
+  
+   > young_bakers3 %>%
+     > select(baker, tech_ = tre1:tre3)
+
+  => tre1 will turn into tech_1, tre2 -> tech_2, tre3 -> tech_3
+
+
+   3) change names for a variable range
+
+   > young_bakers3 %>%
+      >select(baker, tech_ = starts_with("tr"),
+          > result_ = starts_with("rs")) 
+
+   4) select() and change names without reordering
+
+   > young_bakers3 %>%
+      > select(everything(), tech_ = starts_with("tr"),
+              >result_ = starts_with("rs"))
+
+
+   5) clean all variable names
+
+   > library(janitor)
+   > young_baker3 %>%
+      > clean_names()
+ 
 
    
 
