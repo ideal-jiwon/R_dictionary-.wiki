@@ -78,11 +78,65 @@ Type Casting
 
   ==> find the value on the left and replace it on the right. 
 
-  -->4. Convert to NA only
+  --> 4. Convert to NA only
   >young_bakers %>%
     >mutate(student = na_if(student, 0))
 
   ==> find the value on the left and replace it on the right. 
+
+
+  --> 5. Count the distinct values in the nut variable, sorting the result based on the number of rows. 
+   > desserts %>% 
+     > count(nut, sort = TRUE)
+
+
+  --> 6. Edit code to recode "no nut" as missing
+   > desserts_2 <- desserts %>%
+     > mutate(nut = recode(nut, "filbert" = "hazelnut",
+                               "no nut" = NA_character_))
+
+
+  --> 7. Count rows again
+   > desserts_2 %>%
+     > count(nut, sort = TRUE)
+
+
+3. Select Variables
+   #Usage
+   > select(.data, ...)
+   #Select
+   >young_bakers2 %>%
+    > select(baker, series_winner)
+   #Select() a range of variables
+   > young_bakers2 %>%
+     > select(baker:technical_winner)
+   #Drop variables
+   > young_bakers2 %>%
+    > select(-technical_winner)
+   #select() helpers: starts_with()
+   > young_bakers2 %>%
+     > select(baker, starts_with("series"))
+   #select() helpers : ends_with() <- reorder them
+   > young_bakers2 %>%
+     >select(ends_with("winner"), baker)
+   #select() helpers: contains()
+   > young_bakers2 %>%
+    > select(contains("bake"))
+
+   #combine helper functions
+   > young_bakers2 %>%
+     > select(contains("bake"))
+
+   #filter() versus select()
+   > young_bakers2 %>%
+     >filter(series_winner ==1 | series_rummer_up == 1)
+
+   > young_bakers2 %>%
+     > select(baker, starts_with("series"))
+
+
+
+   
 
   
 
