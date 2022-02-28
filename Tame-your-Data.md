@@ -102,32 +102,32 @@ Type Casting
 
 
 3. Select Variables
-   #Usage
+   1) Usage
    > select(.data, ...)
-   #Select
+   2) Select
    >young_bakers2 %>%
     > select(baker, series_winner)
-   #Select() a range of variables
+   3) Select() a range of variables
    > young_bakers2 %>%
      > select(baker:technical_winner)
-   #Drop variables
+   4) Drop variables
    > young_bakers2 %>%
     > select(-technical_winner)
-   #select() helpers: starts_with()
+   5) select() helpers: starts_with()
    > young_bakers2 %>%
      > select(baker, starts_with("series"))
-   #select() helpers : ends_with() <- reorder them
+   6) select() helpers : ends_with() <- reorder them
    > young_bakers2 %>%
      >select(ends_with("winner"), baker)
-   #select() helpers: contains()
+   7) select() helpers: contains()
    > young_bakers2 %>%
     > select(contains("bake"))
 
-   #combine helper functions
+   8) combine helper functions
    > young_bakers2 %>%
      > select(contains("bake"))
 
-   #filter() versus select()
+   9) filter() versus select()
    > young_bakers2 %>%
      >filter(series_winner ==1 | series_rummer_up == 1)
 
