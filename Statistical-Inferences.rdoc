@@ -48,6 +48,53 @@ If you would like to estimate the typical household income for a student, would 
 - A common transformation : log transformation 
 
 "Inference and Simulation"
+ 
+1_ A hypothesis test as a court trial
+
+   - Null hypothesis 
+    "There is nothing going on" : Promotion and gender are **independent**, no gender discrimination, observed difference in proportions is simply due to 
+                                  chance.
+
+   - Alternative hypothesis
+    "There is something going on" : Promotion and gender are **dependent**, there is gender discrimination, observed difference in proportions is not due to 
+                                    chance.
+
+
+2_ Building the null distribution
+
+  > simulation_results <-applicants_data %>%
+    > specify(outcome ~ sex, success = "Promoted") %>%
+    > hypothesize (null = "independence") %>%
+    > generate ( reps = 10000, type = "permute") %>%
+    > calculate (stat  = "diff in props", order = combine("Male", "Female"))
+
+
+ =>   > specify(outcome ~ sex, success = "Promoted") %>%
+    : lefthand : response // righthand : explanatory
+
+ =>    > hypothesize (null = "independence") %>%
+    : sex and outcome were independent
+ 
+=>    > generate ( reps = 10000, type = "permute") %>%
+    : run 10,000 simulations by permuting the outcome and sex columns ( "permute" means 10000 columns are shuffling the data separately ) 
+
+=>    > calculate (stat  = "diff in props", order = combine("Male", "Female"))
+
+<img width="639" alt="Gender discrimination null distribution" src="https://user-images.githubusercontent.com/98487537/156887723-3022fc7b-d8f4-41c9-ac7e-0e7383094ef7.PNG">
+
+ => getting p-value directly using infer:
+   > simulation_results %>%
+     >get_p_value(obs_stat = experiment_result, direction = "right")    
+
+
+P-value
+
+1. The probability of observing at least as favorable to the alternative hypothesis as out current data set, if the null hypothesis were true
+2. If the p-value is lower than the significance level a, we say that it would be unlikely to observe the data if the null hypothesis were true, hence reject.
+3. If the p-value is higher than a, we say that it is likely to observe the data even if the null hypothesis were true, and hence do not reject. 
+
+
+
 
 
 
